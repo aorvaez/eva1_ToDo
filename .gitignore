@@ -9,6 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
+# capturas y videos de las pruebas E2E (npm run e2e)
+e2e/artifacts/
+
 # Native
 .kotlin/
 *.orig.*
@@ -20,6 +23,9 @@ expo-env.d.ts
 
 # Metro
 .metro-health-check*
+
+# reporte de cobertura (npx jest --coverage)
+coverage/
 
 # debug
 npm-debug.*
