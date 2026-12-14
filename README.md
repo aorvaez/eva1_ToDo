@@ -119,30 +119,30 @@ Con el servidor en marcha:
 | Emulador Android | Abrir el emulador desde Android Studio (**Device Manager**) y pulsar `a` en la terminal |
 | Navegador | Pulsar `w` en la terminal |
 
-Usa `-c` cada vez que cambies el `.env`, porque Expo copia esas variables al compilar.
+La opción `-c` se usa cada vez que cambia el `.env`, porque Expo copia esas variables al compilar.
 
 ### Scripts de npm
 
 | Script | Qué hace | Cuándo usarlo |
 |---|---|---|
-| `npm start` | Igual que `npx expo start`: servidor de desarrollo para **Expo Go** | El día a día |
+| `npm start` | Igual que `npx expo start`: servidor de desarrollo para **Expo Go** | Desarrollo habitual |
 | `npm run android` | Compila la app nativa de desarrollo (`expo run:android`), la instala en el emulador o celular conectado por USB y abre el servidor | Para probar sin Expo Go. Requiere JDK y `ANDROID_HOME`. La primera vez tarda varios minutos |
 | `npm run ios` | Lo mismo para iOS (`expo run:ios`) | Solo en macOS con Xcode; en Windows no funciona |
-| `npm run web` | Abre la app en el navegador | Revisar la interfaz rápido |
+| `npm run web` | Abre la app en el navegador | Revisión rápida de la interfaz |
 | `npm test` | Pruebas unitarias con Jest | Antes de entregar o subir cambios |
 | `npm run lint` | Revisa el estilo del código | Antes de entregar o subir cambios |
 | `npm run e2e:build` | Genera e instala el APK *release* que usa Appium | Una vez, y cada vez que cambie el código de la app |
 | `npm run appium` | Inicia el servidor Appium (lo mismo que `npx appium`) | En su propia terminal, antes de `npm run e2e` |
-| `npm run e2e` | Corre las 11 pruebas E2E en el emulador | Con Appium en marcha (ver más abajo) |
+| `npm run e2e` | Corre las 11 pruebas E2E en el emulador | Con Appium en marcha (ver «Pruebas E2E con Appium en el emulador») |
 
-> `npm run android` y `npm run ios` ya no abren Expo Go: Expo los cambió a `expo run:*` al generar la carpeta `android/`. Para Expo Go usa `npm start` y pulsa `a` con el emulador abierto.
+> `npm run android` y `npm run ios` ya no abren Expo Go: Expo los cambió a `expo run:*` al generar la carpeta `android/`. Para abrir la app en Expo Go se usa `npm start` y se pulsa `a` con el emulador abierto.
 
 ### Configurar Firebase (opcional)
 
-1. En la consola de Firebase, crea un proyecto y registra una **app web**.
-2. **Authentication → Método de acceso:** activa **Correo electrónico/contraseña**.
-3. **Firestore Database:** créala en modo producción.
-4. En **Firestore → Reglas**, publica:
+1. En la consola de Firebase se crea un proyecto y se registra una **app web**.
+2. **Authentication → Método de acceso:** se activa **Correo electrónico/contraseña**.
+3. **Firestore Database:** se crea en modo producción.
+4. En **Firestore → Reglas** se publican estas reglas:
 
    ```
    rules_version = '2';
@@ -155,7 +155,7 @@ Usa `-c` cada vez que cambies el `.env`, porque Expo copia esas variables al com
    }
    ```
 
-5. Copia `.env.example` a `.env` en la raíz y completa los seis valores de `firebaseConfig`.
+5. Se copia `.env.example` a `.env` en la raíz y se completan los seis valores de `firebaseConfig`.
 
 ### Pruebas E2E con Appium en el emulador
 
@@ -172,9 +172,9 @@ npx appium
 npm run e2e
 ```
 
-Para usar otro emulador, define la variable `AVD` (en PowerShell: `$env:AVD = 'Pixel_4_API_30'; npm run e2e`). Las capturas y videos de cada corrida quedan en `e2e/artifacts/<emulador>/`.
+Para usar otro emulador se define la variable `AVD` (en PowerShell: `$env:AVD = 'Pixel_4_API_30'; npm run e2e`). Las capturas y videos de cada corrida quedan en `e2e/artifacts/<emulador>/`.
 
-El primer `e2e:build` genera la carpeta `android/` (no se sube a Git) y tarda bastante; los siguientes son mucho más rápidos. Requisitos en Windows: `JAVA_HOME`, `ANDROID_HOME` y **rutas largas activadas**. Los pasos están en [informe-eva3.md, sección 4](docs/informe-eva3.md#4-configuración-de-emuladores).
+El primer `e2e:build` genera la carpeta `android/` (no se sube a Git) y tarda varios minutos (unos 37 en el equipo de pruebas); los siguientes, unos 3. Requisitos en Windows: `JAVA_HOME`, `ANDROID_HOME` y **rutas largas activadas**. Los pasos están en [informe-eva3.md, sección 4](docs/informe-eva3.md#4-configuración-de-emuladores).
 
 ---
 

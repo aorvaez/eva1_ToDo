@@ -1,4 +1,4 @@
-> **Informe original de la Evaluación 2** (rama `eva2`, commit `4fabb95`). Se conserva tal cual, con los enlaces ajustados a esta carpeta. El resumen del proyecto está en el [README](../README.md) y el informe de la Evaluación 3 en [informe-eva3.md](informe-eva3.md).
+> **Informe original de la Evaluación 2** (rama `eva2`, commit `4fabb95`). Se conserva su contenido, con los enlaces ajustados a esta carpeta y el texto en tono impersonal. El resumen del proyecto está en el [README](../README.md) y el informe de la Evaluación 3 en [informe-eva3.md](informe-eva3.md).
 
 <p align="center">
   <img src="../assets/images/Logo_IPSS.png" alt="Logo del Instituto Profesional San Sebastián" width="420">
@@ -198,14 +198,14 @@ npm install
 npx expo start -c
 ```
 
-Escanea el código QR con **Expo Go**. Usa `-c` cada vez que cambies el `.env`, porque Expo copia esas variables al compilar.
+El código QR se escanea con **Expo Go**. La opción `-c` se usa cada vez que cambia el `.env`, porque Expo copia esas variables al compilar.
 
 ### Configurar Firebase (opcional)
 
-1. En la consola de Firebase, crea un proyecto y registra una **app web**.
-2. **Authentication → Método de acceso:** activa **Correo electrónico/contraseña**.
-3. **Firestore Database:** créala en modo producción.
-4. En **Firestore → Reglas**, publica:
+1. En la consola de Firebase se crea un proyecto y se registra una **app web**.
+2. **Authentication → Método de acceso:** se activa **Correo electrónico/contraseña**.
+3. **Firestore Database:** se crea en modo producción.
+4. En **Firestore → Reglas** se publican estas reglas:
 
    ```
    rules_version = '2';
@@ -218,7 +218,7 @@ Escanea el código QR con **Expo Go**. Usa `-c` cada vez que cambies el `.env`, 
    }
    ```
 
-5. Copia `.env.example` a `.env` en la raíz y completa los seis valores de `firebaseConfig`.
+5. Se copia `.env.example` a `.env` en la raíz y se completan los seis valores de `firebaseConfig`.
 
 ### Comandos de calidad
 
@@ -257,8 +257,8 @@ Se ejecutan con `npx jest`: **12 suites, 87 pruebas, todas pasan.** Además, `np
 - **Sincronización sin reintentos.** Si una subida falla, se reintenta en el siguiente cambio o arranque. No hay indicador visual de que la sincronización está en curso.
 - **Conflictos por fecha.** Si dos dispositivos editan la misma tarea al mismo tiempo, gana la última modificación; no hay fusión de texto.
 - **Importación y carga inicial.** Si se pulsa «Importar tareas» mientras la lista guardada todavía carga, la carga puede reemplazar las tareas importadas. Es poco probable, pero es un fallo conocido.
-- **Tareas importadas borradas.** Si borras una tarea importada, no vuelve a aparecer al importar otra vez. Es intencional, pero conviene saberlo.
-- **Aviso de importación una sola vez.** Si respondes «Ahora no» al iniciar sesión, las tareas sin cuenta no se pueden importar después.
+- **Tareas importadas borradas.** Una tarea importada que se borra no vuelve a aparecer al importar otra vez. Es un comportamiento intencional.
+- **Aviso de importación una sola vez.** Si se responde «Ahora no» al iniciar sesión, las tareas sin cuenta no se pueden importar después.
 - **Modo sin cuenta sin protección.** Cualquiera que use el teléfono ve la lista sin cuenta.
 - **Expo Go es un entorno de aprendizaje.** Para publicar la app se usaría un *development build* o un build de producción con EAS.
 - **Probado solo en Android.** No se probó en iOS.

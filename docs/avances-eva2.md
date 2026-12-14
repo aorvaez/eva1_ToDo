@@ -83,7 +83,7 @@ Documentos relacionados: [README](../README.md) (estado actual de la app), [info
 ## Paso 5b: modo sin cuenta
 
 - La app abre directo en la lista. Sin cuenta, las tareas se guardan en el teléfono como **invitado**.
-- Iniciar sesión es opcional. Al entrar, si hay tareas de invitado, la app pregunta **una sola vez por cuenta** si quieres importarlas.
+- Iniciar sesión es opcional. Al entrar, si hay tareas de invitado, la app pregunta **una sola vez por cuenta** si se desean importar.
 - Sin `.env`, la app funciona completa en modo local.
 - Pruebas: `guestImportOffer.test.tsx`, `authUnavailable.test.ts`, y casos de `tasksStorage.test.ts` y `tasksReducer.test.ts`.
 - Probado en el celular: sí.

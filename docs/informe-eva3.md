@@ -100,11 +100,11 @@ Los tres emuladores usan la cámara del sistema de Android (`com.android.camera2
 
 ### Preparación del equipo (Windows)
 
-Al inicio de la evaluación ya estaban Android Studio (SDK en `%LOCALAPPDATA%\Android\Sdk`), Java 21 y Node 24. Faltaban `JAVA_HOME`, `ANDROID_HOME`, las *Command-line Tools* del SDK, Appium y las rutas largas de Windows. Estos pasos se hicieron y ahora el equipo queda listo:
+Al inicio de la evaluación ya estaban Android Studio (SDK en `%LOCALAPPDATA%\Android\Sdk`), Java 21 y Node 24. Faltaban `JAVA_HOME`, `ANDROID_HOME`, las *Command-line Tools* del SDK, Appium y las rutas largas de Windows. Se completaron los siguientes pasos:
 
 1. **JDK.** Expo recomienda el 17 (`winget install Microsoft.OpenJDK.17`, que además define `JAVA_HOME`). En este equipo se usó el **JDK 21 ya instalado**, apuntando `JAVA_HOME` a él, y Gradle compiló sin problemas.
 
-2. **Variables de entorno** (de usuario). Después hay que abrir una terminal nueva:
+2. **Variables de entorno** (de usuario). Los cambios se aplican al abrir una terminal nueva:
 
    ```powershell
    [Environment]::SetEnvironmentVariable('ANDROID_HOME', "$env:LOCALAPPDATA\Android\Sdk", 'User')
@@ -113,7 +113,7 @@ Al inicio de la evaluación ya estaban Android Studio (SDK en `%LOCALAPPDATA%\An
 
 3. **SDK Manager** (Android Studio → *Settings* → *Languages & Frameworks* → *Android SDK*):
    - Pestaña *SDK Platforms*: **Android 16 (API 36)**, la API con la que compila la app.
-   - Pestaña *SDK Tools*: **Android SDK Command-line Tools (latest)**. Con ellas se pueden crear emuladores desde la consola, y también la IA puede hacerlo.
+   - Pestaña *SDK Tools*: **Android SDK Command-line Tools (latest)**. Con ellas se pueden crear emuladores desde la consola, lo que permite automatizar su creación.
 
 4. **Crear los emuladores.** Se pueden crear desde *Device Manager* → *Create Virtual Device*, o desde la consola. En PowerShell, cada paquete va con comillas dobles **dentro** de comillas simples. Sin ellas, `cmd` (que es quien ejecuta los `.bat` del SDK) corta el nombre en cada `;`, y `sdkmanager` responde «Package google_apis not found»:
 
@@ -161,7 +161,7 @@ Al inicio de la evaluación ya estaban Android Studio (SDK en `%LOCALAPPDATA%\An
 | **React Native DevTools** | Tecla `j` en la terminal de `npx expo start` | Consola, puntos de interrupción, inspección de componentes y *profiler* de React |
 | **Menú de desarrollo** | Tecla `m` en la terminal, o `Ctrl + M` en el emulador | Recargar y activar el **monitor de rendimiento** (cuadros por segundo de JS y de la interfaz) |
 | **Logcat** (Android Studio) | *View* → *Tool Windows* → *Logcat* | Errores nativos, cierres inesperados y permisos. Filtro por la etiqueta `ReactNativeJS` |
-| **adb logcat** | `adb logcat *:E ReactNativeJS:V` | Lo mismo desde la consola; la IA puede leerlo directamente |
+| **adb logcat** | `adb logcat *:E ReactNativeJS:V` | Lo mismo desde la consola; útil para automatizar la lectura de errores |
 | **Profiler** (Android Studio) | *View* → *Tool Windows* → *Profiler* | Uso de CPU y memoria de la app |
 | **dumpsys location** | `adb shell dumpsys location` | Qué proveedores de ubicación están activos y qué pide cada app (se usó en D1) |
 | **Capturas, videos y log de Appium** | `e2e/artifacts/<emulador>/`, `npx appium` | Ver en qué pantalla quedó una prueba fallida y qué le respondió Android |
@@ -234,7 +234,7 @@ Cobertura con `npx jest --coverage`:
 | Funciones | 92,64 % (63 de 68) |
 | Líneas | 98,42 % (188 de 191) |
 
-**Ojo:** Jest solo mide los archivos que cargan las pruebas. Las pantallas (`src/app/`), los contextos de sesión y de tareas, y la conexión con Firebase no entran en ese porcentaje. Esa parte es la que deben cubrir las pruebas E2E.
+**Limitación:** Jest solo mide los archivos que cargan las pruebas. Las pantallas (`src/app/`), los contextos de sesión y de tareas, y la conexión con Firebase no entran en ese porcentaje. Esa parte es la que deben cubrir las pruebas E2E.
 
 ### Pruebas E2E con Appium y UiAutomator2: hechas
 
