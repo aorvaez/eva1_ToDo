@@ -10,13 +10,34 @@ function isCoordinate(value: number, limit: number) {
   return Number.isFinite(value) && Math.abs(value) <= limit;
 }
 
-// Foreground only, balanced accuracy: a task is tagged once, at creation, not tracked.
+export const BALANCED_WAIT_MS = 8_000;
+export const GPS_WAIT_MS = 20_000;
+
+// getCurrentPositionAsync has no timeout of its own: without one the form could wait forever.
+async function positionWithin(ms: number, options: Location.LocationOptions) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("No location fix in time")), ms);
+  });
+  try {
+    return await Promise.race([Location.getCurrentPositionAsync(options), timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Foreground only: a task is tagged once, at creation, not tracked.
+// Balanced uses Wi-Fi and cell networks (quick, light on battery) but never turns on the GPS, so it gets no fix
+// when network location is off (Google "Location Accuracy" disabled, or an emulator). Then the GPS gets one try,
+// without showing the settings dialog a second time.
 export async function getCurrentLocation(): Promise<LocationResult> {
   try {
     const permission = await Location.requestForegroundPermissionsAsync();
     if (!permission.granted) return { status: "denied", canAskAgain: permission.canAskAgain };
 
-    const { coords } = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+    const { coords } = await positionWithin(BALANCED_WAIT_MS, { accuracy: Location.Accuracy.Balanced }).catch(() =>
+      positionWithin(GPS_WAIT_MS, { accuracy: Location.Accuracy.High, mayShowUserSettingsDialog: false }),
+    );
     if (!isCoordinate(coords.latitude, 90) || !isCoordinate(coords.longitude, 180)) {
       return { status: "unavailable" };
     }
