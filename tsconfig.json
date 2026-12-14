@@ -3,6 +3,8 @@
   "compilerOptions": {
     "strict": true,
     "types": ["jest"],
+    // e2e/*.mts run directly on Node, which needs the .mts extension in imports.
+    "allowImportingTsExtensions": true,
     "paths": {
       "@/*": [
         "./src/*"
@@ -15,6 +17,7 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
+    "e2e/**/*.mts",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
   ],
